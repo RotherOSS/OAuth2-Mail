@@ -2,9 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2025 Rother OSS GmbH, https://otobo.io/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
 # --
-# $origin: otobo - fc2bff975e06448f1e0787a57c53c9c866b1fb22 - Kernel/System/MailAccount/IMAPTLS.pm
+# $origin: otobo - f9b9f054e0089c6a59db230a4b49fb1556a86f62 - Kernel/System/MailAccount/IMAPTLS.pm
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -405,6 +405,13 @@ sub _Fetch {
                 "Error while retrieving the messages 'IMAPTLS': %s",
                 $Error,
             ),
+        );
+
+        $CommunicationLogObject->ObjectLog(
+            ObjectLogType => 'Connection',
+            Priority      => 'Error',
+            Key           => 'Kernel::System::MailAccount::IMAPTLS',
+            Value         => 'Could not fetch messages. Please check the log.',
         );
 
         $ConnectionWithErrors = 1;

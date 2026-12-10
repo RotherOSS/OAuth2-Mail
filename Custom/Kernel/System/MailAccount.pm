@@ -2,9 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2025 Rother OSS GmbH, https://otobo.io/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
 # --
-# $origin: otobo - c14ca55a8b1d3d686e803c1398813b83d22091e5 - Kernel/System/MailAccount.pm
+# $origin: otobo - ff9e297baf287e16071d3ac6ad7f6c13f11ac7fa - Kernel/System/MailAccount.pm
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -33,6 +33,8 @@ our @ObjectDependencies = (
 # EO xoauth2
 );
 
+=for stopwords xoauth2 OSS
+
 =head1 NAME
 
 Kernel::System::MailAccount - to manage mail accounts
@@ -40,6 +42,7 @@ Kernel::System::MailAccount - to manage mail accounts
 =head1 DESCRIPTION
 
 All functions to manage the mail accounts.
+
 
 =head1 PUBLIC INTERFACE
 
@@ -135,7 +138,7 @@ sub MailAccountAdd {
                 Message  => "Need Password!"
             );
             return;
-        }        
+        }
     }
 # EO xoauth2
 

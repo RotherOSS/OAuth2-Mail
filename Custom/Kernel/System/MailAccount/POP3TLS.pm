@@ -2,9 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2025 Rother OSS GmbH, https://otobo.io/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
 # --
-# $origin: otobo - e21b8c191b28f4fd463d36bcc36092f9051df390 - Kernel/System/MailAccount/POP3TTLS.pm
+# $origin: otobo - 59422a609d802ee0677d9cb15daa0d608f81f84f - Kernel/System/MailAccount/POP3TLS.pm
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software

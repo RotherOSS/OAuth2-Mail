@@ -2,9 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2025 Rother OSS GmbH, https://otobo.io/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
 # --
-# $origin: otobo - 6b9c57ec3bc64e4802719c82c425bd4dc8c3fefd - Kernel/System/MailAccount/POP3.pm
+# $origin: otobo - d9c2c66ad97c6d613dd57ac636bca28d8c95c32e - Kernel/System/MailAccount/POP3.pm
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -584,17 +584,18 @@ sub Fetch {
                         ObjectLogType => 'Message',
                         Status        => $MessageStatus,
                     );
+
+                    # mark email to delete as it got retrieved,
+                    # and either processed or stored as raw error mail
+                    $POPOperation->( 'delete', $Messageno, );
+
+                    $CommunicationLogObject->ObjectLog(
+                        ObjectLogType => 'Connection',
+                        Priority      => 'Debug',
+                        Key           => 'Kernel::System::MailAccount::POP3',
+                        Value         => "Message '$Messageno' marked for deletion.",
+                    );
                 }
-
-                # mark email to delete if it got processed
-                $POPOperation->( 'delete', $Messageno, );
-
-                $CommunicationLogObject->ObjectLog(
-                    ObjectLogType => 'Connection',
-                    Priority      => 'Debug',
-                    Key           => 'Kernel::System::MailAccount::POP3',
-                    Value         => "Message '$Messageno' marked for deletion.",
-                );
 
                 # check limit
                 $Self->{Limit}++;
@@ -602,7 +603,6 @@ sub Fetch {
                     $Self->{Reconnect} = 0;
                     last MESSAGE_NO;
                 }
-
             }
 
             if ($CMD) {
@@ -624,6 +624,7 @@ sub Fetch {
         Value         => "Fetched $FetchCounter message(s) from server ($Param{Login}/$Param{Host}).",
     );
 
+    # Mails that are marked as to be deleted are really deleted now.
     $POPOperation->( 'quit', );
 
     if ($CMD) {
@@ -663,19 +664,16 @@ sub _ProcessFailed {
     }
 
     # get content of email
-    my $Content;
-    for my $Line ( @{ $Param{Email} } ) {
-        $Content .= $Line;
-    }
+    my $Content = join '', $Param{Email}->@*;
 
     # get main object
     my $MainObject = $Kernel::OM->Get('Kernel::System::Main');
 
-    my $Home = $Kernel::OM->Get('Kernel::Config')->Get('Home') . '/var/spool/';
-    my $MD5  = $MainObject->MD5sum(
+    my $SpoolDir = $Kernel::OM->Get('Kernel::Config')->Get('Home') . '/var/spool/';
+    my $MD5      = $MainObject->MD5sum(
         String => \$Content,
     );
-    my $Location = $Home . 'problem-email-' . $MD5;
+    my $Location = $SpoolDir . 'problem-email-' . $MD5;
 
     return $MainObject->FileWrite(
         Location   => $Location,
